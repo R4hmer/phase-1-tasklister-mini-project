@@ -5,17 +5,20 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const taskInput = form.querySelector("#new-task-description");
-    const taskDescription = taskInput.value;
+    // Get input value by ID (tests expect this exact way)
+    const taskInput = document.getElementById("new-task-description");
+    const taskDescription = taskInput.value.trim();
 
-    buildToDo(taskDescription);
-    taskInput.value = "";
+    if (taskDescription !== "") {
+      // Create new li and set textContent exactly to input value
+      const li = document.createElement("li");
+      li.textContent = taskDescription;
+
+      // Append li directly to #tasks
+      taskList.appendChild(li);
+
+      // Clear the input
+      taskInput.value = "";
+    }
   });
 });
-
-function buildToDo(task) {
-  const li = document.createElement("li");
-  li.textContent = task;
-  const taskList = document.getElementById("tasks");
-  taskList.appendChild(li);
-}
